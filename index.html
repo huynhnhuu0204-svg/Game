@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#70ae52">
+  <title>NÔ LỆ TƯ BẢN</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game">
+    <section id="welcome" class="screen active">
+      <div class="welcome-sky"><div class="cloud c1"></div><div class="cloud c2"></div><div class="bird b1">⌁</div><div class="bird b2">⌁</div></div>
+      <div class="village-art">
+        <div class="hut"><div class="roof"></div><div class="wall"><div class="door"></div><div class="window"></div></div></div>
+        <div class="palm palm-a"><i></i></div><div class="palm palm-b"><i></i></div>
+        <div class="well-intro"><div class="well-roof"></div><div class="well-stone"></div></div>
+        <div class="fence"></div><div class="field"></div>
+      </div>
+      <div class="welcome-panel">
+        <div class="title-kicker">Trò chơi mô phỏng làng quê Việt Nam</div>
+        <h1>NÔ LỆ TƯ BẢN</h1>
+        <button id="startBtn" class="primary-btn">BẮT ĐẦU CUỘC ĐỜI NÔNG DÂN</button>
+      </div>
+    </section>
+
+    <section id="creator" class="screen">
+      <div class="creator-wrap">
+        <h2>TẠO NHÂN VẬT</h2>
+        <div class="creator-grid">
+          <div class="preview-panel">
+            <div class="preview-sun"></div>
+            <div id="avatarPreview" class="avatar preview-avatar"></div>
+            <input id="playerName" maxlength="16" value="Nông dân" aria-label="Tên nhân vật">
+          </div>
+          <div class="options-panel">
+            <label>Giới tính</label>
+            <div class="segmented" id="genderOptions"><button class="selected" data-value="nam">Nam</button><button data-value="nu">Nữ</button></div>
+            <label>Khuôn mặt</label>
+            <div class="choice-row" id="faceOptions">
+              <button class="face-choice selected" data-value="0">◉</button><button class="face-choice" data-value="1">●</button><button class="face-choice" data-value="2">◍</button>
+            </div>
+            <label>Kiểu tóc</label>
+            <div class="choice-row" id="hairOptions">
+              <button class="selected" data-value="short">Ngắn</button><button data-value="cap">Mũ</button><button data-value="bun">Búi</button>
+            </div>
+            <label>Màu tóc</label>
+            <div class="choice-row swatches" id="hairColors">
+              <button class="swatch selected" data-value="#241714" style="--sw:#241714"></button><button class="swatch" data-value="#6b4425" style="--sw:#6b4425"></button><button class="swatch" data-value="#b35b30" style="--sw:#b35b30"></button>
+            </div>
+            <label>Màu da</label>
+            <div class="choice-row swatches" id="skinColors">
+              <button class="swatch selected" data-value="#d69a68" style="--sw:#d69a68"></button><button class="swatch" data-value="#efc39a" style="--sw:#efc39a"></button><button class="swatch" data-value="#a96d46" style="--sw:#a96d46"></button>
+            </div>
+            <label>Trang phục</label>
+            <div class="choice-row swatches" id="outfitColors">
+              <button class="swatch selected" data-value="#245a3a" style="--sw:#245a3a"></button><button class="swatch" data-value="#9a4d37" style="--sw:#9a4d37"></button><button class="swatch" data-value="#d5a72c" style="--sw:#d5a72c"></button>
+            </div>
+            <label>Phụ kiện</label>
+            <div class="choice-row" id="accessories">
+              <button class="selected" data-value="none">Không</button><button data-value="hat">Nón lá</button><button data-value="scarf">Khăn rằn</button>
+            </div>
+          </div>
+        </div>
+        <button id="confirmCharacter" class="primary-btn">XÁC NHẬN NHÂN VẬT</button>
+      </div>
+    </section>
+
+    <section id="dialogue" class="screen">
+      <div class="dialogue-wrap">
+        <div class="guide-name">NÔ LỆ TƯ BẢN</div>
+        <div class="guide-avatar"><div class="avatar guide-person"></div></div>
+        <div class="dialogue-box">
+          <p id="dialogueText">Ní muốn nuôi con vật nào?</p>
+          <div id="animalChoices" class="animal-choices">
+            <button data-animal="buffalo"><span class="animal-large buffalo">🐃</span><strong>TRÂU</strong></button>
+            <button data-animal="cow"><span class="animal-large cow">🐄</span><strong>BÒ</strong></button>
+          </div>
+          <p id="congrats" class="congrats hidden"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <canvas id="gameCanvas" width="960" height="540" aria-label="Bản đồ trò chơi"></canvas>
+      <div class="hud-left">
+        <strong id="hudName">Nông dân</strong><span id="hudLevel">Cấp 1</span>
+        <span id="hudDay">Ngày 1 - Sáng</span>
+      </div>
+      <div class="hud-right">
+        <span id="hudMoney">💰 100</span><span id="hudXp">⭐ 0 XP</span><span id="weather">☀ Nắng</span>
+        <button id="soundBtn" class="icon-btn" title="Bật/tắt âm thanh">🔊</button>
+      </div>
+      <aside class="tasks-panel"><h3>Hôm nay</h3><div id="taskList"></div></aside>
+      <aside class="stats-panel"><h3>Vật nuôi</h3><div id="animalStats"></div></aside>
+      <div class="toast" id="toast"></div>
+      <div class="inventory"><div class="slot"><span>🌿</span><b id="grassCount">0</b><small>Cỏ</small></div><div class="slot"><span>🪣</span><b id="waterCount">0/8</b><small>Xô nước</small></div><div class="slot"><span>🪓</span><small>Liềm</small></div><div class="slot"><span>❤️</span><b id="careScore">0</b><small>Chăm sóc</small></div></div>
+      <div class="controls-panel"><b>Điều khiển</b><span>WASD / Mũi tên: Di chuyển</span><span>E: Tương tác</span><span>SPACE: Hành động</span></div>
+      <div id="mobileControls" class="mobile-controls"><div class="dpad"><button data-key="w">▲</button><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div><button id="mobileAction" class="action-round">E</button></div>
+      <div class="game-actions"><button id="saveBtn">Lưu</button><button id="resetBtn">Chơi lại</button></div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
